@@ -71,7 +71,6 @@ main {
   cursor: pointer;
   grid-column: span 2;
 }
-
 button:nth-last-child(2) {
   grid-column: span 3;
   background-color: var(--danger);
@@ -80,7 +79,6 @@ button:last-child {
   grid-column: span 3;
   background-color: var(--success);
 }
-
 .controls button.primary {
   background: var(--card);
   border-color: transparent;
@@ -103,7 +101,6 @@ button:last-child {
 .controls button:hover {
   filter: brightness(1.05);
 }
-
 .controls .row {
   display: flex;
   gap: 8px;
@@ -114,7 +111,6 @@ button:last-child {
   background: var(--card);
   border-radius: 10px;
 }
-
 .controls label {
   font-size: 13px;
   color: var(--text);
@@ -126,7 +122,6 @@ button:last-child {
   margin-bottom: 10px;
   flex-wrap: wrap;
 }
-
 .card {
   flex: 1;
   min-width: 120px;
@@ -185,6 +180,22 @@ button:last-child {
   background: linear-gradient(90deg, #f97373, #fb923c);
   transition: width 0.2s ease-out;
 }
+.boss-bar-inner.dead {
+  animation: bossDeath 1.2s forwards;
+}
+@keyframes bossDeath {
+  0% {
+    background: linear-gradient(90deg, #f97373, #fb923c);
+  }
+  50% {
+    background: #f87171;
+    transform: scaleY(1.2);
+  }
+  100% {
+    background: #111827;
+    transform: scaleY(0.5);
+  }
+}
 
 .heroes {
   display: grid;
@@ -198,27 +209,46 @@ button:last-child {
   padding: 10px;
   border: 1px solid rgba(148, 163, 184, 0.5);
   position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.hero-name {
-  font-weight: 600;
-  margin-bottom: 4px;
+.hero-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 10px var(--accent-soft);
 }
-.hero-role {
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 6px;
+.hero-card.hit {
+  animation: flash 0.6s;
 }
-.hero-stats {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
+@keyframes flash {
+  0% {
+    background-color: #f87171;
+  }
+  50% {
+    background-color: var(--card);
+  }
+  100% {
+    background-color: #f87171;
+  }
 }
-.hero-stats span {
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(148, 163, 184, 0.4);
+.hero-card.dead {
+  animation: fadeOut 1s forwards;
+  opacity: 0.5;
+  filter: grayscale(100%);
 }
+@keyframes fadeOut {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+}
+
 .log {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
